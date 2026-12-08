@@ -4,7 +4,7 @@ const path = require('node:path');
 // Publish only browser assets; keep server tools and original photos out of the site.
 const output = path.join(__dirname, 'dist');
 fs.mkdirSync(path.join(output, 'assets', 'photos'), { recursive: true });
-for (const file of ['index.html', 'style.css', 'script.js', 'firebase-rsvp.js']) {
+for (const file of ['index.html', 'style.css', 'script.js', 'firebase-rsvp.js', 'favicon.svg']) {
   fs.copyFileSync(path.join(__dirname, file), path.join(output, file));
 }
 for (const file of fs.readdirSync(path.join(__dirname, 'assets', 'photos'))) {

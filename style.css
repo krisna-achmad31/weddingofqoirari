@@ -1887,7 +1887,7 @@ body.locked {
 #wds-audio-container {
   position: fixed;
   z-index: 90;
-  bottom: 22px;
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   right: 18px;
   width: 46px;
   height: 46px;
@@ -2157,3 +2157,6 @@ body.locked {
 .gift-photo-wrap img { object-position: center 48%; }
 .ug-main-stage img { object-fit: contain; }
 .ug-main-stage { background-color: #24211f; }
+
+/* Reserve room for the hosting badge below the invitation content. */
+.section-footer { min-height: 160px; padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
