@@ -209,6 +209,7 @@ button {
   width: 100%;
   max-width: 450px;
   height: 100vh;
+  height: 100svh;
   z-index: 100;
   overflow: hidden;
   display: flex;
@@ -262,7 +263,9 @@ button {
   justify-content: flex-end;
   align-items: center;
   text-align: center;
-  padding: 40px 28px 65px;
+  padding: 24px 28px calc(112px + env(safe-area-inset-bottom, 0px));
+  min-height: 0;
+  overflow-y: auto;
   color: #FFFFFF;
 }
 
@@ -285,6 +288,15 @@ button {
 
 .cover-guest-box {
   margin-bottom: 24px;
+}
+
+.cover-bottom-content { flex-shrink: 0; }
+
+@media (max-height: 650px) {
+  .cover-couple-names { font-size: 34px; margin-bottom: 14px; }
+  .cover-guest-box { margin-bottom: 12px; }
+  .cover-subtitle { margin-bottom: 10px; }
+  .cover-inner { justify-content: safe flex-end; }
 }
 
 .cover-yth {
