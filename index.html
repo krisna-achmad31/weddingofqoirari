@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
 
   <!-- Custom Exact 1:1 Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=branding-12" />
+  <link rel="stylesheet" href="style.css?v=music-13" />
 </head>
 <body>
 
@@ -583,9 +583,9 @@
   <!-- =========================================================================
        FLOATING ROTATING AUDIO DISC BUTTON (#wds-audio-container)
        ========================================================================= -->
-  <div id="wds-audio-container" class="wds-audio-box slide-right" title="Putar / Hentikan Musik">
+  <div id="wds-audio-container" class="wds-audio-box slide-right" role="button" tabindex="0" aria-label="Putar musik" aria-pressed="false" title="Putar musik">
     <!-- Optional MP3 Audio Tag: Ganti src dengan link MP3 jika ingin musik latar tersendiri -->
-    <audio id="bg-music" loop preload="none" src=""></audio>
+    <audio id="bg-music" loop preload="metadata" src="assets/audio/bermuara.mp3"></audio>
     <div class="elementor-icon-wrapper rotating" id="mute-sound">
       <div class="elementor-icon">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45.74686 45.74686">
@@ -623,6 +623,6 @@
   </div>
 
   <script src="firebase-rsvp.js?v=1"></script>
-  <script src="script.js?v=firebase-11"></script>
+  <script src="script.js?v=music-13"></script>
 </body>
 </html>

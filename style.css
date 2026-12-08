@@ -1887,7 +1887,7 @@ body.locked {
 #wds-audio-container {
   position: fixed;
   z-index: 90;
-  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(104px + env(safe-area-inset-bottom, 0px));
   right: 18px;
   width: 46px;
   height: 46px;

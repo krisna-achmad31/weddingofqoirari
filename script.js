@@ -54,7 +54,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const bgVideo = document.getElementById("bg-video");
   const bgMusic = document.getElementById("bg-music");
 
-  let isAudioPlaying = true;
+  function syncAudioControl() {
+    if (!audioContainer || !bgMusic || !muteSoundWrapper) return;
+    const playing = !bgMusic.paused && !bgMusic.error;
+    muteSoundWrapper.classList.toggle("paused", !playing);
+    audioContainer.setAttribute("aria-pressed", String(playing));
+    const label = playing ? "Jeda musik" : "Putar musik";
+    audioContainer.setAttribute("aria-label", label);
+    audioContainer.title = label;
+  }
+  if (bgMusic) {
+    ["play", "pause", "error"].forEach((event) => bgMusic.addEventListener(event, syncAudioControl));
+    syncAudioControl();
+  }
 
   if (openBtn && coverSection) {
     let opening = false;
@@ -88,7 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // Play background audio if src is configured
       if (bgMusic && bgMusic.getAttribute("src")) {
-        bgMusic.play().catch(() => {});
+        bgMusic.play().catch(syncAudioControl);
       }
 
       // Trigger scroll animations in Hero immediately
@@ -143,17 +155,14 @@ document.addEventListener("DOMContentLoaded", () => {
   // Floating Audio Disc Toggle
   if (audioContainer && muteSoundWrapper) {
     audioContainer.addEventListener("click", () => {
-      isAudioPlaying = !isAudioPlaying;
-      if (isAudioPlaying) {
-        muteSoundWrapper.classList.remove("paused");
-        if (bgMusic && bgMusic.getAttribute("src")) {
-          bgMusic.play().catch(() => {});
-        }
-      } else {
-        muteSoundWrapper.classList.add("paused");
-        if (bgMusic && bgMusic.getAttribute("src")) {
-          bgMusic.pause();
-        }
+      if (!bgMusic || !bgMusic.getAttribute("src")) return;
+      if (bgMusic.paused) bgMusic.play().catch(syncAudioControl);
+      else bgMusic.pause();
+    });
+    audioContainer.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        audioContainer.click();
       }
     });
   }
