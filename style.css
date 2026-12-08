@@ -2172,3 +2172,10 @@ body.locked {
 
 /* Reserve room for the hosting badge below the invitation content. */
 .section-footer { min-height: 160px; padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+
+/* Hide the injected hosting badge without affecting the invitation's controls. */
+#nl-badge-frame {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
