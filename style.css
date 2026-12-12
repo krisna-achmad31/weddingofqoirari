@@ -2121,6 +2121,7 @@ body.locked {
 .ribbon-art { height: 120px; }
 .satin-bow { display: block; width: 100%; height: 145px; overflow: visible; }
 .bow-strand path { stroke: url(#satin); stroke-width: 19px; stroke-linecap: butt; stroke-linejoin: round; }
+.bow-strap-left path, .bow-strap-right path { stroke: url(#satinBlack); }
 .bow-loop path { stroke-width: 16px; }
 .bow-center { transform-origin: 225px 75px; }
 .ribbon-hint { margin-top: 10px; }

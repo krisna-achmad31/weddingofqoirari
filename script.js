@@ -54,6 +54,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const bgVideo = document.getElementById("bg-video");
   const bgMusic = document.getElementById("bg-music");
 
+  // Perlambat video latar agar terasa sinematik dan pas dengan lagu.
+  // Ubah angka ini untuk menyetel kecepatan (1 = normal, 0.5 = setengah).
+  const BG_VIDEO_RATE = 1.0;
+  if (bgVideo) {
+    const applyVideoRate = () => { bgVideo.playbackRate = BG_VIDEO_RATE; };
+    applyVideoRate();
+    bgVideo.addEventListener("loadedmetadata", applyVideoRate);
+    bgVideo.addEventListener("play", applyVideoRate);
+  }
+
   function syncAudioControl() {
     if (!audioContainer || !bgMusic || !muteSoundWrapper) return;
     const playing = !bgMusic.paused && !bgMusic.error;

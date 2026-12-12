@@ -60,7 +60,9 @@
           webkit-playsinline
           loop
           autoplay
-        ></video>
+        >
+          <source src="assets/video/prewedding.mp4" type="video/mp4" />
+        </video>
         <div class="fixed-video-overlay"></div>
       </div>
 
@@ -88,10 +90,17 @@
               <div class="ribbon-art" aria-hidden="true">
                 <svg class="satin-bow" viewBox="0 0 450 160" fill="none">
                   <defs>
+                    <!-- Burgundy satin (untuk pita/bow) -->
                     <linearGradient id="satin" x1="0" y1="0" x2="0.25" y2="1" objectBoundingBox="true">
-                      <stop stop-color="#987342"/><stop offset=".23" stop-color="#e6cda3"/>
-                      <stop offset=".47" stop-color="#fff1d4"/><stop offset=".7" stop-color="#b68e59"/>
-                      <stop offset="1" stop-color="#e4c89a"/>
+                      <stop stop-color="#3a0e15"/><stop offset=".23" stop-color="#7c2130"/>
+                      <stop offset=".47" stop-color="#b14455"/><stop offset=".7" stop-color="#5e1823"/>
+                      <stop offset="1" stop-color="#7a2130"/>
+                    </linearGradient>
+                    <!-- Black satin (untuk band horizontal) -->
+                    <linearGradient id="satinBlack" x1="0" y1="0" x2="0.25" y2="1" objectBoundingBox="true">
+                      <stop stop-color="#0d0d0f"/><stop offset=".23" stop-color="#2b2b30"/>
+                      <stop offset=".47" stop-color="#4a4a52"/><stop offset=".7" stop-color="#18181b"/>
+                      <stop offset="1" stop-color="#0a0a0c"/>
                     </linearGradient>
                   </defs>
                   <g class="bow-strand bow-strap-left"><path d="M -20 75 C 60 70 145 80 225 75"/></g>
@@ -100,7 +109,7 @@
                   <g class="bow-strand"><path id="bow-tail-right" d="M 225 75 C 252 91 251 119 273 142"/></g>
                   <g class="bow-strand bow-loop"><path id="bow-loop-left" d="M 225 75 C 200 33 141 22 143 52 C 145 84 197 85 225 75"/></g>
                   <g class="bow-strand bow-loop"><path id="bow-loop-right" d="M 225 75 C 250 33 309 22 307 52 C 305 84 253 85 225 75"/></g>
-                  <g class="bow-center"><path d="M 218 64 Q 225 61 232 64 L 235 84 Q 225 89 215 84 Z" fill="url(#satin)" stroke="#a78350" stroke-width="1"/><path d="M 222 65 Q 219 76 222 84" stroke="#fff2d0" stroke-opacity=".65" stroke-width="2"/></g>
+                  <g class="bow-center"><path d="M 218 64 Q 225 61 232 64 L 235 84 Q 225 89 215 84 Z" fill="url(#satin)" stroke="#2a0b11" stroke-width="1"/><path d="M 222 65 Q 219 76 222 84" stroke="#f0c3c9" stroke-opacity=".6" stroke-width="2"/></g>
                 </svg>
               </div>
               <p class="ribbon-hint">Sentuh layar untuk membuka pita</p>
@@ -362,7 +371,7 @@
 
           <!-- Unite Gallery Exact Clone -->
           <div class="moments-grid" aria-label="Galeri foto Ari dan Qoir">
-            <button type="button" class="moment-tile inv-zoom-in" style="--tile-order:0" aria-label="Buka foto 1 Ari dan Qoir"><img src="assets/photos/Pre-Qoir-30-web.jpg" alt="Ari dan Qoir — momen 1" loading="lazy" /></button>
+            <button type="button" class="moment-tile inv-zoom-in" style="--tile-order:0" aria-label="Buka foto 1 Ari dan Qoir"><img src="assets/photos/momen-01-web.jpg" alt="Ari dan Qoir — momen 1" loading="lazy" /></button>
             <button type="button" class="moment-tile inv-zoom-in" style="--tile-order:1" aria-label="Buka foto 2 Ari dan Qoir"><img src="assets/photos/Pre-Qoir-21-web.jpg" alt="Ari dan Qoir — momen 2" loading="lazy" /></button>
             <button type="button" class="moment-tile inv-zoom-in" style="--tile-order:2" aria-label="Buka foto 3 Ari dan Qoir"><img src="assets/photos/Pre-Qoir-23-web.jpg" alt="Ari dan Qoir — momen 3" loading="lazy" /></button>
             <button type="button" class="moment-tile inv-zoom-in" style="--tile-order:3" aria-label="Buka foto 4 Ari dan Qoir"><img src="assets/photos/Pre-Qoir-28-web.jpg" alt="Ari dan Qoir — momen 4" loading="lazy" /></button>
@@ -401,15 +410,15 @@
             <div class="gift-bank-item">
               <div class="gift-bank-left">
                 <p class="gift-label">No Rekening</p>
-                <p class="gift-value">123123123</p>
+                <p class="gift-value">1710015720371</p>
                 <p class="gift-label">Atas Nama</p>
                 <p class="gift-value">Binti Qoirun Nikmah</p>
               </div>
               <div class="gift-bank-right">
                 <div class="bank-logo-box">
-                  <img src="https://the.invisimple.id/wp-content/uploads/2024/10/bca.png" alt="BCA" />
+                  <img src="https://the.invisimple.id/wp-content/uploads/2024/10/mandiri.png" alt="Bank Mandiri" />
                 </div>
-                <button type="button" class="btn-copy" data-copy="123123123">
+                <button type="button" class="btn-copy" data-copy="1710015720371">
                   <i class="far fa-copy"></i>
                   <span>Salin</span>
                 </button>
@@ -420,15 +429,15 @@
             <div class="gift-bank-item">
               <div class="gift-bank-left">
                 <p class="gift-label">No Rekening</p>
-                <p class="gift-value">321321321</p>
+                <p class="gift-value">0334070189</p>
                 <p class="gift-label">Atas Nama</p>
                 <p class="gift-value">Ari Limantoko</p>
               </div>
               <div class="gift-bank-right">
                 <div class="bank-logo-box">
-                  <img src="https://the.invisimple.id/wp-content/uploads/2024/10/bri.png" alt="BRI" />
+                  <img src="https://the.invisimple.id/wp-content/uploads/2024/10/bca.png" alt="BCA" />
                 </div>
-                <button type="button" class="btn-copy" data-copy="321321321">
+                <button type="button" class="btn-copy" data-copy="0334070189">
                   <i class="far fa-copy"></i>
                   <span>Salin</span>
                 </button>
@@ -441,11 +450,20 @@
                 <p class="gift-label">Nama Penerima</p>
                 <p class="gift-value">Ari / Qoir</p>
                 <p class="gift-label">Alamat Penerima</p>
-                <p class="gift-value">Jl. Raya Cilandak KKO No.27<br />Jakarta Selatan</p>
+                <p class="gift-value">Dikirim ke lokasi acara pernikahan<br />(lihat titik Google Maps di bawah)</p>
+                <a
+                  href="https://maps.app.goo.gl/5GxqhVjczZyGTxUK9?g_st=ic"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn-maps kado-maps"
+                >
+                  <i class="fas fa-map-marker-alt"></i>
+                  <span>Google Maps</span>
+                </a>
               </div>
               <div class="gift-bank-right">
                 <h4 class="kado-badge">KADO</h4>
-                <button type="button" class="btn-copy" data-copy="Jl. Raya Cilandak KKO No.27 Jakarta Selatan">
+                <button type="button" class="btn-copy" data-copy="https://maps.app.goo.gl/5GxqhVjczZyGTxUK9">
                   <i class="far fa-copy"></i>
                   <span>Salin</span>
                 </button>
