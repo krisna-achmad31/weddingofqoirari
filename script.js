@@ -237,6 +237,44 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightboxClose = document.getElementById("lightbox-close");
 
   let selectedTile;
+  const momentTiles = Array.from(document.querySelectorAll('.moment-tile'));
+  const momentsGrid = document.querySelector('.moments-grid');
+  let momentIndex = 0;
+  let momentsVisible = false;
+  let momentsTimer;
+  function showMoment(index) {
+    if (!momentTiles.length) return;
+    momentIndex = (index + momentTiles.length) % momentTiles.length;
+    momentTiles.forEach((tile, i) => {
+      const featured = i === momentIndex;
+      if (tile.classList.contains('is-featured') && !featured) {
+        tile.classList.add('is-leaving');
+        setTimeout(() => tile.classList.remove('is-leaving'), 2600);
+      }
+      tile.dataset.slot = String((i % 6) + 1);
+      tile.classList.toggle('is-featured', featured);
+    });
+  }
+  function scheduleMoments() {
+    clearTimeout(momentsTimer);
+    if (!momentsVisible || document.hidden || document.body.classList.contains('gallery-open')) return;
+    momentsTimer = setTimeout(() => { showMoment(momentIndex + 1); scheduleMoments(); }, 4500);
+  }
+  if (momentsGrid && momentTiles.length) {
+    // Load the small web images before they move from the background to the front.
+    momentTiles.forEach((tile) => { tile.querySelector('img').loading = 'eager'; });
+    momentsGrid.classList.add('is-slideshow');
+    showMoment(0);
+    new IntersectionObserver(([entry]) => {
+      momentsVisible = entry.isIntersecting;
+      scheduleMoments();
+    }, { threshold: .15 }).observe(momentsGrid);
+    document.addEventListener('visibilitychange', scheduleMoments);
+    momentsGrid.addEventListener('focusin', () => clearTimeout(momentsTimer));
+    momentsGrid.addEventListener('focusout', scheduleMoments);
+    momentsGrid.addEventListener('pointerenter', () => clearTimeout(momentsTimer));
+    momentsGrid.addEventListener('pointerleave', scheduleMoments);
+  }
   document.querySelectorAll('.moment-tile').forEach((tile) => {
     tile.addEventListener('click', () => {
       if (!lightboxModal || !lightboxImg) return;
@@ -246,12 +284,14 @@ document.addEventListener("DOMContentLoaded", () => {
       lightboxImg.alt = image.alt;
       lightboxModal.classList.add('open');
       document.body.classList.add('gallery-open');
+      clearTimeout(momentsTimer);
       lightboxClose.focus();
     });
   });
   function restoreGalleryFocus() {
     document.body.classList.remove('gallery-open');
     if (selectedTile) selectedTile.focus({ preventScroll: true });
+    scheduleMoments();
   }
   document.addEventListener('keydown', (event) => {
     if (!lightboxModal || !lightboxModal.classList.contains('open')) return;

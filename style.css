@@ -2162,7 +2162,11 @@ body.locked {
 }
 
 /* Supplied photography: preserve faces and show complete frames in the gallery. */
-.cover-bg { background-position: 50% 42%; }
+.cover-bg {
+  /* Frame the couple from the waist up without changing the source photo. */
+  background-size: auto 145%;
+  background-position: 50% 38%;
+}
 .fixed-video-wrapper { background: #24211f url('assets/photos/Pre-Qoir-28-web.jpg') center / cover no-repeat; }
 .bride-photo-container .carousel-img { object-position: 65% 50%; }
 .groom-photo-container .carousel-img { object-position: 37% 50%; }
@@ -2207,4 +2211,31 @@ body.gallery-open { overflow: hidden; }
 .lightbox-modal.open img { transform: scale(1); }
 @media (prefers-reduced-motion: reduce) {
  .moment-tile, .moment-tile img, .lightbox-modal, .lightbox-modal img { transition: none; transition-delay: 0s; transform: none; }
+}
+
+/* Layered photo wall with a rotating featured frame. */
+.moments-grid.is-slideshow { display: block; position: relative; height: clamp(400px,125vw,550px); overflow: hidden; isolation: isolate; perspective: 1100px; background: radial-gradient(ellipse at center,#4b1c30,#100b0e); }
+.moments-grid.is-slideshow .moment-tile { position: absolute; left: 19%; top: 16%; width: 62%; height: 68%; aspect-ratio: auto; margin: 0; opacity: .62; filter: blur(1px) brightness(.7); border: 3px solid #d3b4be; box-shadow: 0 12px 35px #0008; transition: transform 950ms cubic-bezier(.22,.68,.22,1),opacity 800ms ease,filter 800ms ease; transition-delay: 0s; will-change: transform; }
+.moments-grid.is-slideshow .moment-tile img { object-position: center; }
+.moments-grid.is-slideshow [data-slot="0"] { transform: translate3d(0,0,60px); opacity: 1; filter: none; z-index: 7; }
+.moments-grid.is-slideshow [data-slot="1"] { transform: translate3d(82%,-57%,-100px) rotate(7deg) scale(.75); z-index: 2; }
+.moments-grid.is-slideshow [data-slot="2"] { transform: translate3d(101%,12%,-150px) rotate(-5deg) scale(.78); z-index: 1; }
+.moments-grid.is-slideshow [data-slot="3"] { transform: translate3d(65%,76%,-100px) rotate(6deg) scale(.8); z-index: 3; }
+.moments-grid.is-slideshow [data-slot="4"] { transform: translate3d(-65%,77%,-100px) rotate(-7deg) scale(.8); z-index: 3; }
+.moments-grid.is-slideshow [data-slot="5"] { transform: translate3d(-101%,8%,-150px) rotate(5deg) scale(.78); z-index: 1; }
+.moments-grid.is-slideshow [data-slot="6"] { transform: translate3d(-78%,-57%,-100px) rotate(-6deg) scale(.75); z-index: 2; }
+.moments-grid.is-slideshow .moment-wide img { object-fit: contain; background: #1d1017; }
+.moments-controls { display: flex; align-items: center; justify-content: center; gap: 16px; padding-top: 20px; font: 12px var(--font-poppins); color: #edd1db; }
+.moments-controls button { min-width: 44px; min-height: 44px; padding: 8px 12px; background: #391020; border: 1px solid #825165; color: #f9edf2; cursor: pointer; touch-action: manipulation; }
+.moments-controls button:focus-visible { outline: 2px solid #f2b7ca; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .moments-grid.is-slideshow .moment-tile { transition: opacity 250ms ease,filter 250ms ease; will-change: auto; } }
+
+/* Fit each frame to its photograph; keep the surrounding collage in stable positions. */
+.moments-grid.is-slideshow .moment-tile { left: 50%; top: 50%; margin-left: -31%; margin-top: -46%; opacity: .48; filter: brightness(.6); border-width: 1px; transition: transform 2.5s ease-in-out,opacity 2.5s ease-in-out,filter 2.5s ease-in-out; }
+.moments-grid.is-slideshow .moment-tile.moment-wide { width: 86%; height: auto; aspect-ratio: 3 / 2; margin-left: -43%; margin-top: -28.6667%; }
+.moments-grid.is-slideshow .moment-wide img { aspect-ratio: 3 / 2; object-fit: cover; background: transparent; }
+.moments-grid.is-slideshow .moment-tile.is-leaving { z-index: 6; }
+.moments-grid.is-slideshow .moment-tile.is-featured { transform: translate3d(0,0,35px) rotate(0deg) scale(1); opacity: 1; filter: brightness(1); z-index: 7; }
+@media (prefers-reduced-motion: reduce) {
+ .moments-grid.is-slideshow .moment-tile { transition: transform 2.5s ease-in-out,opacity 2.5s ease-in-out,filter 2.5s ease-in-out; }
 }
