@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
 
   <!-- Custom Exact 1:1 Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=audio-position-16" />
+  <link rel="stylesheet" href="style.css?v=burgundy-grid-17" />
 </head>
 <body>
 
@@ -361,36 +361,14 @@
           </div>
 
           <!-- Unite Gallery Exact Clone -->
-          <div class="ug-gallery-wrapper inv-zoom-in" id="unite-gallery">
-            <div class="ug-main-stage" id="ug-stage">
-              <button type="button" class="ug-fullscreen-btn" id="ug-fullscreen-btn" aria-label="Fullscreen">
-                <i class="fas fa-expand"></i>
-              </button>
-              <button type="button" class="ug-nav-arrow ug-prev" id="ug-prev" aria-label="Sebelumnya">
-                <i class="fas fa-chevron-left"></i>
-              </button>
-              <img
-                id="ug-main-img"
-                src="assets/photos/Pre-Qoir-30-web.jpg"
-                alt="Momen Bahagia"
-              />
-              <button type="button" class="ug-nav-arrow ug-next" id="ug-next" aria-label="Selanjutnya">
-                <i class="fas fa-chevron-right"></i>
-              </button>
-              <button type="button" class="ug-strip-toggle" id="ug-strip-toggle" aria-label="Toggle Thumbnails">
-                <i class="fas fa-chevron-down"></i>
-              </button>
-            </div>
-
-            <div class="ug-thumb-strip" id="ug-thumb-strip">
-              <button type="button" class="ug-thumb active" data-index="0" data-src="assets/photos/Pre-Qoir-30-web.jpg"><img src="assets/photos/Pre-Qoir-30-web.jpg" alt="Ari dan Qoir — foto 1" loading="lazy" /></button>
-              <button type="button" class="ug-thumb" data-index="1" data-src="assets/photos/Pre-Qoir-21-web.jpg"><img src="assets/photos/Pre-Qoir-21-web.jpg" alt="Ari dan Qoir — foto 2" loading="lazy" /></button>
-              <button type="button" class="ug-thumb" data-index="2" data-src="assets/photos/Pre-Qoir-23-web.jpg"><img src="assets/photos/Pre-Qoir-23-web.jpg" alt="Ari dan Qoir — foto 3" loading="lazy" /></button>
-              <button type="button" class="ug-thumb" data-index="3" data-src="assets/photos/Pre-Qoir-28-web.jpg"><img src="assets/photos/Pre-Qoir-28-web.jpg" alt="Ari dan Qoir — foto 4" loading="lazy" /></button>
-              <button type="button" class="ug-thumb" data-index="4" data-src="assets/photos/Pre-Qoir-18-web.jpg"><img src="assets/photos/Pre-Qoir-18-web.jpg" alt="Ari dan Qoir — foto 5" loading="lazy" /></button>
-              <button type="button" class="ug-thumb" data-index="5" data-src="assets/photos/Pre-Qoir-48-web.jpg"><img src="assets/photos/Pre-Qoir-48-web.jpg" alt="Ari dan Qoir — foto 6" loading="lazy" /></button>
-              <button type="button" class="ug-thumb" data-index="6" data-src="assets/photos/Pre-Qoir-55-web.jpg"><img src="assets/photos/Pre-Qoir-55-web.jpg" alt="Ari dan Qoir — foto 7" loading="lazy" /></button>
-            </div>
+          <div class="moments-grid" aria-label="Galeri foto Ari dan Qoir">
+            <button type="button" class="moment-tile inv-zoom-in" style="--tile-order:0" aria-label="Buka foto 1 Ari dan Qoir"><img src="assets/photos/Pre-Qoir-30-web.jpg" alt="Ari dan Qoir — momen 1" loading="lazy" /></button>
+            <button type="button" class="moment-tile inv-zoom-in" style="--tile-order:1" aria-label="Buka foto 2 Ari dan Qoir"><img src="assets/photos/Pre-Qoir-21-web.jpg" alt="Ari dan Qoir — momen 2" loading="lazy" /></button>
+            <button type="button" class="moment-tile inv-zoom-in" style="--tile-order:2" aria-label="Buka foto 3 Ari dan Qoir"><img src="assets/photos/Pre-Qoir-23-web.jpg" alt="Ari dan Qoir — momen 3" loading="lazy" /></button>
+            <button type="button" class="moment-tile inv-zoom-in" style="--tile-order:3" aria-label="Buka foto 4 Ari dan Qoir"><img src="assets/photos/Pre-Qoir-28-web.jpg" alt="Ari dan Qoir — momen 4" loading="lazy" /></button>
+            <button type="button" class="moment-tile inv-zoom-in" style="--tile-order:4" aria-label="Buka foto 5 Ari dan Qoir"><img src="assets/photos/Pre-Qoir-18-web.jpg" alt="Ari dan Qoir — momen 5" loading="lazy" /></button>
+            <button type="button" class="moment-tile inv-zoom-in moment-wide" style="--tile-order:5" aria-label="Buka foto 6 Ari dan Qoir"><img src="assets/photos/Pre-Qoir-48-web.jpg" alt="Ari dan Qoir — momen 6" loading="lazy" /></button>
+            <button type="button" class="moment-tile inv-zoom-in moment-wide" style="--tile-order:6" aria-label="Buka foto 7 Ari dan Qoir"><img src="assets/photos/Pre-Qoir-55-web.jpg" alt="Ari dan Qoir — momen 7" loading="lazy" /></button>
           </div>
         </section>
 
@@ -617,12 +595,12 @@
   </div>
 
   <!-- FULLSCREEN GALLERY LIGHTBOX MODAL -->
-  <div class="lightbox-modal" id="lightbox-modal">
+  <div class="lightbox-modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Foto Ari dan Qoir">
     <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Tutup">&times;</button>
     <img id="lightbox-img" src="" alt="Preview" />
   </div>
 
   <script src="firebase-rsvp.js?v=1"></script>
-  <script src="script.js?v=music-13"></script>
+  <script src="script.js?v=burgundy-grid-17"></script>
 </body>
 </html>

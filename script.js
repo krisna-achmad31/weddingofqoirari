@@ -236,6 +236,29 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxClose = document.getElementById("lightbox-close");
 
+  let selectedTile;
+  document.querySelectorAll('.moment-tile').forEach((tile) => {
+    tile.addEventListener('click', () => {
+      if (!lightboxModal || !lightboxImg) return;
+      selectedTile = tile;
+      const image = tile.querySelector('img');
+      lightboxImg.src = image.src;
+      lightboxImg.alt = image.alt;
+      lightboxModal.classList.add('open');
+      document.body.classList.add('gallery-open');
+      lightboxClose.focus();
+    });
+  });
+  function restoreGalleryFocus() {
+    document.body.classList.remove('gallery-open');
+    if (selectedTile) selectedTile.focus({ preventScroll: true });
+  }
+  document.addEventListener('keydown', (event) => {
+    if (!lightboxModal || !lightboxModal.classList.contains('open')) return;
+    if (event.key === 'Escape') lightboxClose.click();
+    if (event.key === 'Tab') { event.preventDefault(); lightboxClose.focus(); }
+  });
+
   let currentGalIndex = 0;
 
   function showGalleryImage(index) {
@@ -276,9 +299,15 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (lightboxClose && lightboxModal) {
-    lightboxClose.addEventListener("click", () => lightboxModal.classList.remove("open"));
+    lightboxClose.addEventListener("click", () => {
+      lightboxModal.classList.remove("open");
+      restoreGalleryFocus();
+    });
     lightboxModal.addEventListener("click", (e) => {
-      if (e.target === lightboxModal) lightboxModal.classList.remove("open");
+      if (e.target === lightboxModal) {
+        lightboxModal.classList.remove("open");
+        restoreGalleryFocus();
+      }
     });
   }
 
